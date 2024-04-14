@@ -28,7 +28,7 @@ Update the key name when modifying text. If the key is not modified, changes to 
 
 Keep all HTML in the view files. Newlines and any HTML like paragraph tags (<code><p></code>) or links and urls should be in not the locale files. This will reduce the risk of encountering issues with an email's markup when the locale files are automatically updated.
 
-Very rarely it is not possible to pull the HTML out of the translation string. In that case, the locale key needs to be marked as [https://guides.rubyonrails.org/i18n.html#using-safe-html-translations HTML safe] by using the <code>_html</code> suffix. Do ''not'' use the <code>html_safe</code> method for this.
+Very rarely it is not possible to pull the HTML out of the translation string. In that case, the locale key needs to be marked as [https://guides.rubyonrails.org/i18n.html#using-safe-html-translations HTML safe] by using the <code>html</code> suffix. Do ''not'' use the <code>html_safe</code> method for this.
 
 ```erb
 <!-- View file like index.html.erb -->
@@ -82,7 +82,7 @@ If you have questions, please <a href="https://archiveofourown.org/support">cont
 ```
 Note that in the example above, the variable is the key for the linked text (<code>contact_support</code>) plus the suffix <code>_link</code>.
 
-Note that because the translated text includes HTML (for the link), you need to [https://guides.rubyonrails.org/i18n.html#using-safe-html-translations mark the key as HTML safe] by using the <code>_html</code> suffix.
+Note that because the translated text includes HTML (for the link), you need to [https://guides.rubyonrails.org/i18n.html#using-safe-html-translations mark the key as HTML safe] by using the <code>html</code> suffix.
 
 === URLs ===
 
@@ -144,6 +144,8 @@ In mailers, separate html and text email version of the mailer keys by adding `.
 ```erb
 <!-- app/views/user_mailer/claim_notification.html.erb -->
 <p><%= t(".questions.html", contact_support_link: support_link(t(".questions.contact_support"))) %></p>
+```
+```erb
 <!-- app/views/user_mailer/claim_notification.text.erb -->
 <%= t(".questions.text", support_url: new_feedback_report_url) %>
 ```
