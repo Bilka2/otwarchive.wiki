@@ -10,7 +10,7 @@ Translations into languages other than English are done separately by the Transl
 
 In Ruby and view files, use double quotes and parentheses for the <code>t(".key")</code> call. In view files, code should be formatted like <code><%= t(".key") %></code>.
 
-In the locale (<code>.yml</code>) files, use quotation marks only when required. Double quotes are required when the translation starts with a variable interpolation <code>"%{foo} bar"</code>, single quotes are required when the translation contains a colon <code>'baz:'</code>. [[#i18n-tasks|i18n-tasks]] can standardize this formatting, see its section for the ''normalize'' command.
+In the locale (<code>.yml</code>) files, use quotation marks only when required. Double quotes are required when the translation starts with a variable interpolation <code>"%{foo} bar"</code>, single quotes are required when the translation contains a colon <code>'baz:'</code>. [[Internationalization‐(i18n)‐Standards#i18n-tasks|i18n-tasks]] can standardize this formatting, see its section for the ''normalize'' command.
 
 Use [https://guides.rubyonrails.org/i18n.html#lazy-lookup lazy lookup]. For example, use <code>t(".key")</code> instead of <code>t("full.path.to.key")</code>.
 
@@ -285,12 +285,11 @@ Rarely, the i18n-tasks gem cannot parse a call to the <code>t()</code> method an
 before_action :check_permission_to_modify_hidden_status, only: [:hide, :unhide]
 
 def check_permission_to_modify_hidden_status
-  return if policy(@comment).can_hide_comment?
-
+  # ...
   # i18n-tasks-use t('comments.hide.permission_denied')
   # i18n-tasks-use t('comments.unhide.permission_denied')
   flash[:error] = t("comments.#{action_name}.permission_denied")
-  redirect_back(fallback_location: root_path)
+  # ...
 end
 ```
 
