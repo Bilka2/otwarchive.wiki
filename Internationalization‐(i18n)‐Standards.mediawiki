@@ -138,7 +138,7 @@ In HTML emails, use <code>style_link(@collection.title, collection_url(@collecti
 If a word like "collection" or "challenge" follows the collection title, exclude the word "collection" or "challenge" from the hyperlink in the HTML email, but format it as <code>"Collection Title" challenge (https://archiveofourown.org/collections/collection_name)</code> in the text email.
 
 == HTML and text versions of keys ==
-In mailers, separate html and text email version of the mailer keys by adding `.text`/`.html` at the end.
+In mailers, separate html and text email version of the mailer keys by adding <code>.text</code>/<code>.html</code> at the end.
 
 
 ```erb
